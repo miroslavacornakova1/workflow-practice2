@@ -1,0 +1,38 @@
+name: Example Workflow
+
+# This is a sample workflow to help you get started
+# You can modify or delete this file as needed
+
+on:
+  # Triggers on push to main branch
+  push:
+    branches: [ main, master ]
+  
+  # Triggers on pull requests
+  pull_request:
+    branches: [ main, master ]
+  
+  # Allows manual trigger from Actions tab
+  workflow_dispatch:
+
+jobs:
+  example-job:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Run a simple command
+        run: echo "Hello from GitHub Actions!"
+      
+      - name: Run multiple commands
+        run: |
+          echo "This is a practice workflow"
+          echo "Current directory: $(pwd)"
+          echo "Date: $(date)"
+      
+      - name: List files
+        run: ls -la
+
+# Made with Bob
